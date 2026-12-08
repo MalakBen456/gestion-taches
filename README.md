@@ -161,7 +161,8 @@ docker network inspect gestion-taches_default
 ```
 
 ![Réseau](captures/ls_11.png)
-![Réseau](captures/inspect _11.png)
+
+![Réseau](captures/inspect_11.png)
 
 Docker Compose crée automatiquement le réseau `gestion-taches_default` et y connecte les trois conteneurs.
 Chaque service est joignable par son **nom** grâce au DNS interne de Docker :
