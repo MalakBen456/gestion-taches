@@ -36,7 +36,7 @@ Navigateur ──► http://localhost:8083 ──► [frontend : Nginx]
 - il sert les fichiers statiques (HTML, CSS, JS) ;
 - il sert de relais vers le backend : toute requête `/api/...` est transmise au conteneur `backend`.
 
-Le navigateur n'utilise donc qu'une seule adresse (`localhost:8081`), ce qui évite les problèmes de CORS.
+Le navigateur n'utilise donc qu'une seule adresse (`localhost:8083`), ce qui évite les problèmes de CORS.
 Seul le frontend est exposé, comme dans une architecture de production.
 
 ---
@@ -114,8 +114,7 @@ Puis ouvrir **http://localhost:8083** dans le navigateur.
 
 `docker compose up -d --build` construit les images `frontend` et `backend`, télécharge `mysql:8.0`
 et démarre les trois conteneurs en arrière-plan. `docker compose ps` montre les trois services `Up`
-et la base `healthy`. Le backend ne démarre qu'une fois MySQL prêt, grâce à `depends_on` avec
-`condition: service_healthy`.
+et la base `healthy`.
 
 ---
 
@@ -137,7 +136,7 @@ Le formulaire envoie `POST /api/tasks`. La nouvelle tâche est enregistrée dans
 
 ![Modification](captures/modifier.png)
 
-Le bouton *Modifier* (ou *Terminer*) envoie `PUT /api/tasks/<id>`. Le statut ou les champs sont mis à jour.
+Le bouton *Modifier* envoie `PUT /api/tasks/<id>`. Le statut ou les champs sont mis à jour.
 
 ### Suppression (DELETE)
 
@@ -162,7 +161,7 @@ docker network inspect gestion-taches_default
 ```
 
 ![Réseau](captures/ls_11.png)
-![Réseau](captures/inspect_11.png)
+![Réseau](captures/inspect _11.png)
 
 Docker Compose crée automatiquement le réseau `gestion-taches_default` et y connecte les trois conteneurs.
 Chaque service est joignable par son **nom** grâce au DNS interne de Docker :
@@ -191,7 +190,7 @@ Les données sont ainsi stockées en dehors du conteneur.
 
 ```bash
 docker compose ps
-docker compose logs backend
+docker compose logs 
 docker compose exec db mysql -u root -prootpass
 docker network ls
 docker network inspect gestion-taches_default
@@ -199,12 +198,12 @@ docker volume ls
 ```
 
 ![Logs](captures/logs_11.png)
-![Logs](captures/logs_11_2.png)
+![Logs](captures/logs11_2.png)
 
 ![Exec](captures/exec_11.png)
-![Exec](captures/exec_11_3.png)
+![Exec](captures/exec11_3.png)
 
-`docker compose logs backend` affiche les requêtes reçues par l'API. `docker compose exec` permet
+`docker compose logs` affiche les requêtes. `docker compose exec` permet
 d'exécuter une commande dans un conteneur, par exemple ouvrir la console MySQL pour vérifier le
 contenu de la table `tasks`.
 
@@ -241,11 +240,11 @@ docker compose down -v
 docker compose up -d
 ```
 
-![Down -v](captures/down-v.png)
+![Down -v](captures/down_v.png)
 
 ![Down -v](captures/v_ls_12_2.png)
 
-![Down -v](captures/build_12_v.png)
+![Down -v](captures/Build_12_v.png)
 
 ![Down -v](captures/test2.png)
 
