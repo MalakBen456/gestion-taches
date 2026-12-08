@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Gestion des tâches</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <h1>Gestion des tâches</h1>
+    <p class="subtitle">Nginx · Flask · MySQL 8.0 — Docker Compose</p>
+    <div id="health" class="health">Vérification de l'API…</div>
+  </header>
+
+  <main>
+    <section class="card">
+      <h2 id="form-title">Nouvelle tâche</h2>
+      <form id="task-form">
+        <input type="hidden" id="task-id">
+        <label>Titre *
+          <input type="text" id="title" maxlength="150" required>
+        </label>
+        <label>Description
+          <textarea id="description" rows="2"></textarea>
+        </label>
+        <div class="row">
+          <label>Statut
+            <select id="status">
+              <option value="a_faire">À faire</option>
+              <option value="en_cours">En cours</option>
+              <option value="terminee">Terminée</option>
+            </select>
+          </label>
+          <label>Priorité
+            <select id="priority">
+              <option value="basse">Basse</option>
+              <option value="moyenne" selected>Moyenne</option>
+              <option value="haute">Haute</option>
+            </select>
+          </label>
+        </div>
+        <div class="actions">
+          <button type="submit" id="submit-btn">Ajouter</button>
+          <button type="button" id="cancel-btn" class="secondary" hidden>Annuler</button>
+        </div>
+      </form>
+    </section>
+
+    <section class="card">
+      <div class="list-header">
+        <h2>Tâches <span id="count" class="count"></span></h2>
+        <select id="filter">
+          <option value="">Tous les statuts</option>
+          <option value="a_faire">À faire</option>
+          <option value="en_cours">En cours</option>
+          <option value="terminee">Terminées</option>
+        </select>
+      </div>
+      <ul id="task-list"></ul>
+    </section>
+  </main>
+
+  <div id="toast" class="toast" hidden></div>
+  <script src="app.js"></script>
+</body>
+</html>

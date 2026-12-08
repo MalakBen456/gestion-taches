@@ -1,0 +1,57 @@
+name: gestion-taches
+
+services:
+  # ---------------------------------------------------------- Base de données
+  db:
+    image: mysql:8.0                      # image officielle, pas de build
+    container_name: taches-db
+    restart: unless-stopped
+    environment:
+      MYSQL_ROOT_PASSWORD: rootpass
+      MYSQL_DATABASE: taskdb
+      MYSQL_USER: taskuser
+      MYSQL_PASSWORD: taskpass
+    volumes:
+      - mysql-data:/var/lib/mysql                               # persistance des données
+      - ./database/init.sql:/docker-entrypoint-initdb.d/init.sql:ro  # création table + données
+    healthcheck:
+      # 127.0.0.1 (TCP) : ne répond qu'une fois MySQL réellement prêt,
+      # après l'exécution de init.sql
+      test: ["CMD", "mysqladmin", "ping", "-h", "127.0.0.1", "-u", "root", "-prootpass"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+      start_period: 20s
+    # Pas de "ports" : MySQL n'est accessible QUE depuis le réseau interne.
+
+  # ---------------------------------------------------------- API Flask
+  backend:
+    build: ./backend                      # image construite depuis backend/Dockerfile
+    image: gestion-taches-backend:1.0
+    container_name: taches-backend
+    restart: unless-stopped
+    environment:
+      DB_HOST: db                         # nom du service, PAS localhost
+      DB_PORT: 3306
+      DB_USER: taskuser
+      DB_PASSWORD: taskpass
+      DB_NAME: taskdb
+    ports:
+      - "5000:5000"                       # optionnel : pour tester l'API directement
+    depends_on:
+      db:
+        condition: service_healthy        # attend que MySQL soit prêt
+
+  # ---------------------------------------------------------- Interface Nginx
+  frontend:
+    build: ./frontend                     # image construite depuis frontend/Dockerfile
+    image: gestion-taches-frontend:1.0
+    container_name: taches-frontend
+    restart: unless-stopped
+    ports:
+      - "8083:80"                         # http://localhost:8080
+    depends_on:
+      - backend
+
+volumes:
+  mysql-data:                             # volume nommé géré par Docker
