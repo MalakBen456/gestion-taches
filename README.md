@@ -153,7 +153,7 @@ de la page affiche « hôte DB : db », ce qui prouve que le backend communique 
 
 ---
 
-## 6. Réseau (étape 7)
+## 6. Réseau 
 
 ```bash
 docker network ls
@@ -170,11 +170,9 @@ Chaque service est joignable par son **nom** grâce au DNS interne de Docker :
 - le frontend contacte le backend via `proxy_pass http://backend:5000` (fichier `nginx.conf`) ;
 - le backend contacte la base via `DB_HOST=db` (fichier `compose.yaml`).
 
-On utilise `db` et non `localhost` : dans un conteneur, `localhost` désigne le conteneur lui-même.
-
 ---
 
-## 7. Volume (étape 8)
+## 7. Volume 
 
 ```bash
 docker volume ls
@@ -187,7 +185,7 @@ Les données sont ainsi stockées en dehors du conteneur.
 
 ---
 
-## 8. Commandes Docker (étape 11)
+## 8. Commandes Docker
 
 ```bash
 docker compose ps
@@ -210,7 +208,7 @@ contenu de la table `tasks`.
 
 ---
 
-## 9. Persistance (étape 12)
+## 9. Persistance 
 
 ### Test 1 : `docker compose down` puis `up`
 
@@ -262,7 +260,7 @@ Un volume a un cycle de vie **indépendant** de celui des conteneurs :
 - `docker compose down -v` (`--volumes`) supprime **aussi les volumes nommés** déclarés dans `compose.yaml`.
   Les fichiers de MySQL sont effacés.
 - Au redémarrage, le volume est neuf et vide. MySQL réinitialise la base et exécute de nouveau
-  `database/init.sql`, d'où le retour des seules tâches de démonstration.
+  `database/init.sql`.
 
 ---
 
